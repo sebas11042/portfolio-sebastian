@@ -22,7 +22,7 @@ export function ProjectGallery({ t }) {
   return (
     <section id="work" className="scroll-mt-20 py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="mb-12">
+        <div className="mb-12 max-w-2xl">
           <p className="mb-2 font-mono text-[11px] font-bold tracking-[0.26em] text-[#c8e76a] uppercase">
             {t.projects.eyebrow}
           </p>
@@ -31,6 +31,9 @@ export function ProjectGallery({ t }) {
               {t.projects.title}
             </h2>
           </MaskReveal>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            {t.projects.subtitle}
+          </p>
         </div>
 
         {/* Row 1: Two Large Visual Flagship Cards (CineFlix + Kukula POS) */}
@@ -60,17 +63,31 @@ export function ProjectGallery({ t }) {
                 <div className="relative z-20 p-6 pb-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="font-display text-2xl font-bold tracking-tight">
+                      <p className="font-mono text-[11px] font-semibold text-[#c8e76a]">
+                        {project.role}
+                      </p>
+                      <h3 className="mt-1 font-display text-2xl font-bold tracking-tight">
                         {project.title}
                       </h3>
-                      <p className="mt-1 text-sm text-zinc-400">
-                        {project.tagline}
-                      </p>
                     </div>
                     <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-zinc-300">
                       {project.tech[0]}
                     </span>
                   </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                    {project.tagline}
+                  </p>
+                  <ul className="mt-4 space-y-1.5">
+                    {project.highlights.slice(0, 2).map((h) => (
+                      <li
+                        key={h}
+                        className="flex items-start gap-2 text-xs leading-relaxed text-zinc-300"
+                      >
+                        <Check size={13} className="mt-0.5 shrink-0 text-[#c8e76a]" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
@@ -145,10 +162,13 @@ export function ProjectGallery({ t }) {
                 </button>
 
                 <div className="relative z-20 p-4">
-                  <h3 className="font-display text-lg font-bold tracking-tight">
+                  <p className="font-mono text-[10px] font-semibold text-[#c8e76a]">
+                    {project.role}
+                  </p>
+                  <h3 className="mt-0.5 font-display text-lg font-bold tracking-tight">
                     {project.title}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-400">
+                  <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-zinc-400">
                     {project.tagline}
                   </p>
                 </div>

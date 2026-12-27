@@ -27,6 +27,10 @@ export function MinimalContact({ lang, t }) {
           </h2>
         </MaskReveal>
 
+        <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
+          {t.contact.subtitle}
+        </p>
+
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <MagneticWrap>
             <button

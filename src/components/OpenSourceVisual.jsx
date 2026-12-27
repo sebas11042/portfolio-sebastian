@@ -31,7 +31,7 @@ export function OpenSourceVisual({ lang, t, githubData }) {
     <section id="opensource" className="scroll-mt-20 border-t border-white/[0.06] py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
+          <div className="max-w-2xl">
             <p className="mb-2 font-mono text-[11px] font-bold tracking-[0.26em] text-[#c8e76a] uppercase">
               {t.opensource.eyebrow}
             </p>
@@ -40,6 +40,9 @@ export function OpenSourceVisual({ lang, t, githubData }) {
                 {t.opensource.title}
               </h2>
             </MaskReveal>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              {t.opensource.subtitle}
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-1.5">
@@ -129,8 +132,8 @@ export function OpenSourceVisual({ lang, t, githubData }) {
             >
               <SpotlightCard className="group flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c0c10] p-5 transition duration-200 hover:-translate-y-1 hover:border-white/25">
                 <div className="relative z-20">
-                  <div className="mb-3 flex items-center justify-between gap-2">
-                    <span className="truncate font-mono text-xs font-semibold text-zinc-400">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span className="truncate font-mono text-xs font-semibold text-zinc-300">
                       {pr.org}
                     </span>
                     <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#c8e76a]/12 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#c8e76a]">
@@ -138,14 +141,24 @@ export function OpenSourceVisual({ lang, t, githubData }) {
                     </span>
                   </div>
 
+                  <p className="mb-2 truncate font-mono text-[10px] text-zinc-500">
+                    {pr.repo}
+                  </p>
+
                   <h3 className="font-display text-base font-bold leading-snug text-zinc-100 group-hover:text-white">
                     {pr.title[lang]}
                   </h3>
+
+                  {pr.summary?.[lang] && (
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-400">
+                      {pr.summary[lang]}
+                    </p>
+                  )}
                 </div>
 
                 <div className="relative z-20 mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
-                  <div className="flex gap-1.5">
-                    {pr.tags.slice(0, 2).map((tag) => (
+                  <div className="flex flex-wrap gap-1.5">
+                    {pr.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
                         className="rounded-full bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] text-zinc-400"

@@ -42,7 +42,7 @@ export function HeroStage({ lang, t, githubStats }) {
       id="top"
       className="nocturne-hero-bg studio-grid relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pb-14 pt-24 sm:px-6"
     >
-      <EmberCanvas isDark />
+      <EmberCanvas />
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
         {/* Availability pill */}
@@ -115,13 +115,13 @@ export function HeroStage({ lang, t, githubStats }) {
           SEBASTIÁN GÓMEZ
         </h1>
 
-        {/* Crisp 1-line tagline (zero text wall!) */}
-        <p className="mt-4 font-display text-lg font-medium text-zinc-200 sm:text-2xl">
+        {/* Crisp 1-line tagline + balanced 2-line bio */}
+        <p className="mt-4 font-display text-lg font-medium text-zinc-100 sm:text-2xl">
           {t.hero.tagline}
         </p>
 
-        <p className="mt-2.5 font-mono text-xs tracking-wider text-zinc-500 sm:text-sm">
-          {t.hero.subline}
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          {t.hero.summary}
         </p>
 
         {/* Clean 2-button CTA row */}

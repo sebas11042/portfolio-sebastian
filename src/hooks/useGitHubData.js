@@ -18,6 +18,7 @@ function mergeLivePrs(livePrs) {
         org: curated.org,
         category: curated.category,
         title: curated.title,
+        summary: curated.summary,
         tags: curated.tags,
       }
     }

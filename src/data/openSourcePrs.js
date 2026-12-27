@@ -1,5 +1,5 @@
 export const openSourceStats = {
-  annualContributions: 1879,
+  annualContributions: 2157,
   mergedPrs: 45,
   externalRepos: 38,
   organizations: 36,

@@ -10,7 +10,7 @@ export function ExperienceBento({ t }) {
       className="scroll-mt-20 border-t border-white/[0.06] py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="mb-12">
+        <div className="mb-12 max-w-2xl">
           <p className="mb-2 font-mono text-[11px] font-bold tracking-[0.26em] text-[#c8e76a] uppercase">
             {t.experience.eyebrow}
           </p>
@@ -19,6 +19,9 @@ export function ExperienceBento({ t }) {
               {t.experience.title}
             </h2>
           </MaskReveal>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            {t.experience.subtitle}
+          </p>
         </div>
 
         {/* 3 Compact Role Cards */}
@@ -36,9 +39,20 @@ export function ExperienceBento({ t }) {
                 <h3 className="font-display text-xl font-bold tracking-tight">
                   {item.role}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                  {item.line}
-                </p>
+                <ul className="mt-3 space-y-2">
+                  {item.bullets.map((b) => (
+                    <li
+                      key={b}
+                      className="flex items-start gap-2 text-xs leading-relaxed text-zinc-400 sm:text-[13px]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c8e76a]"
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="relative z-20 mt-6 flex flex-wrap gap-1.5">
