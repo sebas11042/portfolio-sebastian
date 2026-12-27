@@ -1,39 +1,140 @@
 @import "tailwindcss";
 
-* {
-  box-sizing: border-box;
+@layer base {
+  :root {
+    --font-display: "Sora", system-ui, sans-serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    overflow-x: clip;
+    background-color: #050507;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: #050507;
+    color: #f4f4f5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: #c8e76a;
+    color: #050507;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #0f1117;
-  color: #f4f4f5;
-}
-
-.glow-bg {
+/* Deep Nocturne atmospheric mesh (balanced, ultra-clean, zero saturation) */
+.nocturne-hero-bg {
   background:
-    radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.18), transparent 30%),
-    radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.12), transparent 25%),
-    radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.12), transparent 30%),
-    #0f1117;
+    radial-gradient(55% 45% at 50% 0%, rgba(200, 231, 106, 0.085), transparent 65%),
+    radial-gradient(40% 38% at 85% 35%, rgba(255, 255, 255, 0.035), transparent 65%),
+    radial-gradient(40% 38% at 15% 40%, rgba(255, 255, 255, 0.025), transparent 65%),
+    #050507;
 }
 
-.grid-bg {
+/* Subtle perspective architectural grid */
+.studio-grid {
   background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-  background-size: 42px 42px;
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.card-hover {
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+/* Metallic silver-to-lime headline finish */
+.headline-sheen {
+  background: linear-gradient(180deg, #ffffff 15%, #d4d4d8 68%, #c8e76a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.card-hover:hover {
-  transform: translateY(-8px);
+/* Liquid fill hover button (GPU-only) */
+.liquid-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.liquid-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(102%);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  background: #c8e76a;
+}
+
+.liquid-btn:hover::before {
+  transform: translateY(0%);
+}
+
+.liquid-btn:hover {
+  color: #050507 !important;
+  border-color: #c8e76a !important;
+}
+
+@keyframes orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+.animate-orbit {
+  animation: orbit-cw 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+/* Clean dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 231, 106, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-orbit,
+  .animate-pulse-soft {
+    animation: none;
+  }
 }
